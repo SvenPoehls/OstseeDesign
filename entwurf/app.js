@@ -8,34 +8,18 @@
   /* Fotos wechseln von selbst; bei "Bewegung reduzieren" startet der Wechsel angehalten */
   var box = document.querySelector('.slides');
   if (box) {
-    var pics = box.querySelectorAll('img'), btn = box.querySelector('.pause'), i = 0, timer = null;
+    var pics = box.querySelectorAll('img'), words = document.querySelectorAll('.words span'), btn = box.querySelector('.pause'), i = 0, timer = null;
     var set = function (paused) {
       clearInterval(timer);
       btn.setAttribute('aria-pressed', String(paused));
       btn.setAttribute('aria-label', paused ? 'Bildwechsel starten' : 'Bildwechsel anhalten');
       if (!paused) timer = setInterval(function () {
-        pics[i].classList.remove('on'); i = (i + 1) % pics.length; pics[i].classList.add('on');
+        i = (i + 1) % pics.length;
+        [pics, words].forEach(function (list) { [].forEach.call(list, function (x, k) { x.classList.toggle('on', k === i); }); });
       }, 4500);
     };
     btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
     set(matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
-  /* Öffnungsstatus nach deutscher Zeit; Feiertage und Urlaub sind nicht berücksichtigt */
-  var el = document.getElementById('today');
-  if (el) {
-    var p = {};
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    var d = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday), m = (+p.hour) * 60 + (+p.minute),
-      close = { 0: 990, 1: 990, 2: 780, 3: 990 }, names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag'], t;
-    if (d < 4 && m >= 540 && m < close[d]) {
-      t = 'Jetzt geöffnet, heute bis ' + Math.floor(close[d] / 60) + ':' + ('0' + close[d] % 60).slice(-2) + ' Uhr';
-      el.classList.add('open');
-    } else if (d < 4 && m < 540) t = 'Heute ab 9:00 Uhr geöffnet';
-    else if (d === 4) t = 'Heute nach Vereinbarung';
-    else t = 'Gerade geschlossen, ab ' + names[d < 3 ? d + 1 : 0] + ' 9:00 Uhr wieder da';
-    el.textContent = t;
   }
 
   /* Übersicht: Vorschauen wie Bilder verkleinern */

@@ -70,18 +70,18 @@ button{font:inherit;color:inherit;cursor:pointer}
   .menu .nav :focus-visible{outline-color:#fff}
 }
 
-/* Startbereich, Variante C */
+/* Startbereich, Variante D: ein Satz, ein Wort wechselt mit dem Foto */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:8px}
-.hero h1{font-size:calc(clamp(2.7rem,5.2vw,4.4rem)*var(--heading-scale))}
+.hero h1{font-size:calc(clamp(2.4rem,4.4vw,3.8rem)*var(--heading-scale));line-height:1.18}
+.words{display:inline-grid;vertical-align:baseline}
+.words span{grid-area:1/1;opacity:0;color:var(--color-primary);font-weight:600;transform:translateY(.25em);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.words span.on{opacity:1;transform:none}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+.buttons .btn{margin-top:0}
 .hero-text{display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
 .hero-text>p{max-width:34ch;font-size:1.2rem}
-.hours-card{background:var(--color-surface);padding:24px clamp(18px,2.6vw,34px);border-radius:var(--radius-card)}
-.hours-card h2{font-size:1.5rem;font-weight:500}
-.today{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-weight:600;color:var(--color-secondary);font-size:1rem}
-.today::before{content:"";width:10px;height:10px;border-radius:50%;background:#8a93a3;flex:none}
-.today.open::before{background:#1f9d57}
-.hours-card dl>div,.contact-hours dl>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #cfdade}
-.hours-card dd,.contact-hours dd{font-weight:600;color:var(--color-secondary);text-align:right;font-variant-numeric:tabular-nums}
+.contact-hours dl>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #cfdade}
+.contact-hours dd{font-weight:600;color:var(--color-secondary);text-align:right;font-variant-numeric:tabular-nums}
 .slides{position:relative;min-width:0;aspect-ratio:4/3;background:var(--color-surface)}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
 .slides img.on{opacity:1}
@@ -211,4 +211,4 @@ footer :focus-visible{outline-color:#fff}
 .top-view .bar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;background:var(--color-secondary);color:#fff;padding:14px 20px;font-size:1rem}
 .bar :focus-visible{outline-color:#fff}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img,.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img,.words span,.btn{transition:none}}

@@ -76,38 +76,31 @@
     [].forEach.call(status, function (el) { el.textContent = text; el.classList.toggle('open', open); });
   }
 
-  /* Werbetechnik: eingegebenen Namen in die Vorschauen setzen, lange Namen stauchen */
-  var field = document.querySelector('.try-field input');
-  if (field) {
-    var names = document.querySelectorAll('.try-grid .nm');
-    var write = function () {
-      var value = field.value.trim() || field.placeholder;
-      [].forEach.call(names, function (t) {
-        t.removeAttribute('textLength');
-        t.textContent = value;
-        var max = +t.getAttribute('data-max');
-        if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-      });
+  /* Werbetechnik: Fächer klappt beim Hinscrollen auf, ein Teil ist ausgewählt */
+  [].forEach.call(document.querySelectorAll('[data-fan]'), function (fan) {
+    var items = fan.querySelectorAll('[data-pick]'), panels = fan.querySelectorAll('.fan-panel');
+    var choose = function (k) {
+      [].forEach.call(items, function (x, i) { x.classList.toggle('on', i === k); x.setAttribute('aria-pressed', String(i === k)); });
+      [].forEach.call(panels, function (x, i) { x.classList.toggle('on', i === k); });
     };
-    field.addEventListener('input', write);
-    if (document.fonts) document.fonts.ready.then(write);
-    write();
-  }
-
-  /* Werbetechnik: immer genau ein Farbstreifen offen */
-  var stripes = document.querySelector('.stripes');
-  if (stripes) {
-    stripes.classList.add('ready');
-    stripes.addEventListener('click', function (e) {
-      var hit = e.target.closest('button');
-      if (!hit) return;
-      [].forEach.call(stripes.children, function (li) {
-        var on = li.contains(hit);
-        li.classList.toggle('on', on);
-        li.querySelector('button').setAttribute('aria-expanded', String(on));
-      });
+    var from = function (e) { var x = e.target.closest('[data-pick]'); if (x) choose(+x.getAttribute('data-pick')); return x; };
+    fan.addEventListener('click', from);
+    /* Segmente im Halbkreis sind keine echten Buttons */
+    fan.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-pick]')) { e.preventDefault(); from(e); }
     });
-  }
+    choose(0);
+    /* In den Vorschaubildern der Übersicht sofort offen */
+    if (window !== top || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) { fan.classList.add('ready', 'open'); return; }
+    fan.classList.add('ready');
+    var target = fan.querySelector('ul, svg');
+    var watch = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      watch.disconnect();
+      setTimeout(function () { fan.classList.add('open'); }, 250);
+    }, { threshold: .5 });
+    watch.observe(target);
+  });
 
   /* Übersicht: Vorschauen wie Bilder verkleinern */
   var frames = document.querySelectorAll('.shot iframe');

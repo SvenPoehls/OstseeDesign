@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Entwurf der neuen Website von Ostseedesign, Werbung und Textilien in Eckernförde.">
+<title>Ostseedesign Varianten C</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: fünf Iterationen von Variante C (Menü oben, Überschrift, Text, Telefon, Leistungsliste, großes Foto). Ohne Folieneffekt. */
+:root{
+  --color-primary:#0f7488; --color-secondary:#1c2840; --color-accent:#0f7488; --color-on-primary:#ffffff;
+  --color-bg:#ffffff; --color-surface:#f1f5f6; --color-text:#2b3445; --color-heading:#1c2840; --color-border:#dde5e8;
+  --font-heading:"Barlow",system-ui,sans-serif; --font-body:"Barlow",system-ui,sans-serif;
+  --weight-heading:300; --weight-body:400; --font-size-base:17px; --heading-scale:1;
+  --line-height:1.55; --heading-line-height:1.08; --letter-spacing:0em; --heading-letter-spacing:0em; --heading-transform:none;
+  --container-width:1280px; --container-padding:32px; --section-padding:56px; --gap:32px;
+  --radius-button:999px; --radius-card:2px; --radius-image:0px; --border-width:1px; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#e6ecee;color:var(--color-text);font-family:var(--font-body);font-size:var(--font-size-base);line-height:var(--line-height)}
+h1,h2,p{margin:0}
+h2{font-family:var(--font-heading);font-weight:var(--weight-heading);color:var(--color-heading);line-height:var(--heading-line-height);text-wrap:balance}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--color-primary);outline-offset:3px}
+::selection{background:var(--color-primary);color:#fff}
+
+.intro{max-width:var(--container-width);margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.intro h1{font-size:1.8rem;font-weight:600;color:var(--color-heading);line-height:1.2}
+.intro a{text-decoration:underline;text-underline-offset:5px;padding:6px 0}
+.pick{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--color-secondary);color:#fff}
+.pick ul{display:flex;gap:4px;overflow-x:auto;max-width:var(--container-width);margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.pick a{display:block;white-space:nowrap;padding:13px 14px;font-size:.95rem;min-height:48px}
+.pick a:hover{background:#ffffff1f}
+.pick a:focus-visible{outline-color:#fff;outline-offset:-4px}
+.variant{max-width:1480px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.label{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:12px}
+.label b{font-size:1.15rem;font-weight:600;color:var(--color-heading)}
+.label span{font-size:.95rem;color:#47546a}
+.frame{background:var(--color-bg);overflow:hidden;container-type:inline-size;border:1px solid var(--color-border)}
+
+.v{--pad:clamp(16px,5.5cqi,96px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;padding:20px var(--pad)}
+.mark{display:flex;flex-direction:column;line-height:1;color:var(--color-secondary)}
+.mark b{font-size:2rem;font-weight:600;letter-spacing:-.01em}
+.mark b i{font-style:normal;color:var(--color-primary)}
+.mark small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
+.links{display:flex;flex-wrap:wrap;gap:0 28px}
+.links a{display:inline-block;padding:9px 0;font-size:1.05rem;color:var(--color-secondary)}
+.links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--color-primary)}
+.big{font-size:calc(clamp(2.5rem,5.4cqi,4.6rem)*var(--heading-scale))}
+.lead{font-size:1.2rem;max-width:34ch}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:var(--border-width) solid var(--color-primary);border-radius:var(--radius-button);font-weight:500;font-size:1.08rem;color:var(--color-secondary);transition:background .2s,color .2s}
+.pill:hover{background:var(--color-primary);color:#fff}
+.pill.solid{background:var(--color-primary);color:#fff}
+.pill.solid:hover{background:#0b5c6c}
+.list{border-top:1px solid var(--color-primary)}
+.list li{display:flex;flex-wrap:wrap;gap:0 16px;padding:13px 0;border-bottom:1px solid var(--color-border);font-size:1rem}
+.list b{min-width:9.5em;font-weight:600;color:var(--color-secondary)}
+.text{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.text .list{align-self:stretch;margin-top:8px}
+.fill{position:relative;min-width:0;aspect-ratio:3/2}
+.fill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* C-1 bis zum Rand */
+.c1{display:grid;grid-template-columns:minmax(0,1fr)}
+.c1 .text{padding:20px var(--pad) 36px}
+@container (min-width:900px){
+  .c1{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .c1 .text{justify-content:center;padding:32px 40px 56px var(--pad)}
+  .c1 .fill{aspect-ratio:auto;min-height:600px}
+}
+
+/* C-2 Liste steuert das Foto */
+.c2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:8px var(--pad) var(--pad)}
+.pickrow{border-top:1px solid var(--color-primary);align-self:stretch}
+.pickrow button{display:flex;flex-wrap:wrap;gap:0 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--color-border);padding:15px 14px;cursor:pointer;font-size:1rem;min-height:56px}
+.pickrow button b{min-width:9.5em;font-weight:600;color:var(--color-secondary)}
+.pickrow button[aria-pressed="true"]{background:var(--color-primary);color:#fff}
+.pickrow button[aria-pressed="true"] b{color:#fff}
+.swap>img{opacity:0;transition:opacity .4s}
+.swap>img.on{opacity:1}
+@container (min-width:900px){
+  .c2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+  .c2 .fill{aspect-ratio:auto;min-height:580px}
+}
+
+/* C-3 Foto breit */
+.c3-top{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px;padding:20px var(--pad) 32px;align-items:end}
+.c3 .fill{margin:0 var(--pad);aspect-ratio:4/3}
+.c3-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;padding:28px var(--pad) 40px}
+.c3-cols li{border-top:1px solid var(--color-primary);padding:14px 0}
+.c3-cols b{display:block;font-weight:600;color:var(--color-secondary);font-size:1.15rem}
+@container (min-width:900px){
+  .c3-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .c3 .fill{aspect-ratio:21/9}
+  .c3-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* C-4 dunkle Spalte */
+.c4{display:grid;grid-template-columns:minmax(0,1fr)}
+.c4 .text{background:var(--color-secondary);color:#fff;padding:40px var(--pad)}
+.c4 h2{color:#fff}
+.c4 .pill{border-color:#fff;color:#fff}
+.c4 .pill:hover{background:#fff;color:var(--color-secondary)}
+.c4 .list{border-top-color:#5fb4c4}
+.c4 .list li{border-bottom-color:#ffffff2e}
+.c4 .list b{color:#fff}
+.c4 :focus-visible{outline-color:#fff}
+@container (min-width:900px){
+  .c4{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .c4 .text{justify-content:center;padding-block:56px}
+  .c4 .fill{aspect-ratio:auto;min-height:620px}
+}
+
+/* C-5 zwei Fotos versetzt */
+.c5{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:8px var(--pad) var(--pad);background:var(--color-surface)}
+.c5-wrapbg{background:var(--color-surface)}
+.c5 .text{padding-top:24px}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
+.duo .fill{aspect-ratio:3/4}
+.duo .fill+.fill{margin-top:22%}
+@container (min-width:900px){
+  .c5{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+  .duo{padding-top:28px}
+}
+
+.c4 h2.big,.c5 h2.big{font-size:calc(clamp(2.3rem,4cqi,3.5rem)*var(--heading-scale))}
+
+.legal{max-width:var(--container-width);margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:6px 28px;font-size:.95rem}
+.legal a{text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){.pill,.swap>img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1 data-edit-id="intro-title">Variante C: fünf Iterationen</h1>
+  <a href="website.html">Gesamte Seite ansehen</a>
+</div>
+<nav class="pick" aria-label="Varianten">
+  <ul>
+    <li><a href="#c-1">1 Bis zum Rand</a></li>
+    <li><a href="#c-2">2 Liste schaltet</a></li>
+    <li><a href="#c-3">3 Breites Foto</a></li>
+    <li><a href="#c-4">4 Dunkle Spalte</a></li>
+    <li><a href="#c-5">5 Zwei Fotos</a></li>
+  </ul>
+</nav>
+
+<section class="variant" id="c-1">
+  <p class="label"><b>1 · Bis zum Rand</b><span>Wie C, aber das Foto läuft ohne Abstand bis an den rechten Rand.</span></p>
+  <div class="frame"><div class="v" data-edit-id="v1">
+    <div class="head"><a class="mark" href="#c-1"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#c-1">Werbetechnik</a></li><li><a href="#c-1">Textilveredelung</a></li><li><a href="#c-1">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c1">
+      <div class="text">
+        <h2 class="big" data-edit-id="v1-title">Alles aus einer Hand!</h2>
+        <p class="lead" data-edit-id="v1-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
+        <a class="pill" href="tel:+494351470590">04351 470 590</a>
+        <ul class="list" data-edit-id="v1-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
+      </div>
+      <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%" data-edit-id="v1-image"></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="variant" id="c-2">
+  <p class="label"><b>2 · Liste schaltet</b><span>Die Leistungsliste wechselt das Foto. Bitte antippen.</span></p>
+  <div class="frame"><div class="v" data-edit-id="v2">
+    <div class="head"><a class="mark" href="#c-2"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#c-2">Werbetechnik</a></li><li><a href="#c-2">Textilveredelung</a></li><li><a href="#c-2">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c2">
+      <div class="text">
+        <h2 class="big" data-edit-id="v2-title">Alles aus einer Hand!</h2>
+        <p class="lead" data-edit-id="v2-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
+        <div class="pickrow" role="group" aria-label="Foto zur Leistung wählen">
+          <button type="button" aria-pressed="true"><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster</button>
+          <button type="button" aria-pressed="false"><b>Textil</b>Transfers und Stickereien</button>
+          <button type="button" aria-pressed="false"><b>Drucksachen</b>Visitenkarten und mehr</button>
+        </div>
+        <a class="pill solid" href="tel:+494351470590">04351 470 590</a>
+      </div>
+      <div class="fill swap">
+        <img class="on" src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%">
+        <img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange">
+        <img src="img/visitenkarten.webp" width="1200" height="917" alt="Visitenkarten auf Marmor">
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="variant" id="c-3">
+  <p class="label"><b>3 · Breites Foto</b><span>Überschrift und Text nebeneinander, darunter das Foto in voller Breite und die Leistungen in drei Spalten.</span></p>
+  <div class="frame"><div class="v c3" data-edit-id="v3">
+    <div class="head"><a class="mark" href="#c-3"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#c-3">Werbetechnik</a></li><li><a href="#c-3">Textilveredelung</a></li><li><a href="#c-3">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c3-top">
+      <h2 class="big" data-edit-id="v3-title">Alles aus einer Hand!</h2>
+      <div class="text">
+        <p class="lead" data-edit-id="v3-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
+        <a class="pill" href="tel:+494351470590">04351 470 590</a>
+      </div>
+    </div>
+    <div class="fill"><img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange" style="object-position:50% 45%" data-edit-id="v3-image"></div>
+    <ul class="c3-cols" data-edit-id="v3-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays und mehr.</li><li><b>Textilveredelung</b>Applikationen, Transfertechniken und Stickereien.</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel und vieles mehr.</li></ul>
+  </div></div>
+</section>
+
+<section class="variant" id="c-4">
+  <p class="label"><b>4 · Dunkle Spalte</b><span>Die Textseite in Dunkelblau, das Foto daneben.</span></p>
+  <div class="frame"><div class="v" data-edit-id="v4">
+    <div class="head"><a class="mark" href="#c-4"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#c-4">Werbetechnik</a></li><li><a href="#c-4">Textilveredelung</a></li><li><a href="#c-4">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c4">
+      <div class="text">
+        <h2 class="big" data-edit-id="v4-title">Zeigen Sie, was Sie können!</h2>
+        <p class="lead" data-edit-id="v4-text">Seit über 30 Jahren stehen wir für Werbetechnik und Textilveredelung in Eckernförde.</p>
+        <a class="pill" href="tel:+494351470590">04351 470 590</a>
+        <ul class="list" data-edit-id="v4-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
+      </div>
+      <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:60% 50%" data-edit-id="v4-image"></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="variant" id="c-5">
+  <p class="label"><b>5 · Zwei Fotos</b><span>Heller Grund, zwei Arbeitsfotos versetzt nebeneinander.</span></p>
+  <div class="frame"><div class="v" data-edit-id="v5">
+    <div class="head"><a class="mark" href="#c-5"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#c-5">Werbetechnik</a></li><li><a href="#c-5">Textilveredelung</a></li><li><a href="#c-5">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c5">
+      <div class="text">
+        <h2 class="big" data-edit-id="v5-title">Ihr Werbepartner in Eckernförde</h2>
+        <p class="lead" data-edit-id="v5-text">Alles aus einer Hand: von der Fahrzeugbeschriftung bis zur Berufsbekleidung.</p>
+        <a class="pill solid" href="tel:+494351470590">04351 470 590</a>
+        <ul class="list" data-edit-id="v5-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
+      </div>
+      <div class="duo">
+        <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:50% 50%" data-edit-id="v5-image-1"></div>
+        <div class="fill"><img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange" data-edit-id="v5-image-2"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<footer class="legal">
+  <span>Entwurf. Ostseedesign, Rosseer Weg 22a, 24340 Eckernförde.</span>
+  <a href="impressum/">Impressum</a>
+  <a href="datenschutz/">Datenschutz</a>
+</footer>
+
+<script>
+(function(){
+  var buttons=[].slice.call(document.querySelectorAll('.pickrow button')),pics=[].slice.call(document.querySelectorAll('.swap img'));
+  buttons.forEach(function(b,i){b.addEventListener('click',function(){
+    buttons.forEach(function(x,k){x.setAttribute('aria-pressed',String(k===i))});
+    pics.forEach(function(p,k){p.classList.toggle('on',k===i)});
+  })});
+})();
+</script>
+
+</body>
+</html>

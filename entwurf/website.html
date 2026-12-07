@@ -80,6 +80,16 @@ img{display:block;max-width:100%}
   .hero-photo>img{position:absolute;inset:0}
 }
 
+.pickrow{border-top:1px solid var(--color-primary);margin-top:28px}
+.pickrow button{display:flex;flex-wrap:wrap;gap:0 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--color-border);padding:15px 14px;cursor:pointer;font:inherit;font-size:1rem;color:var(--color-text);min-height:56px}
+.pickrow button b{min-width:9.5em;font-weight:600;color:var(--color-secondary)}
+.pickrow button[aria-pressed="true"],.pickrow button[aria-pressed="true"] b{background:var(--color-primary);color:#fff}
+.hero-text .pill{margin-top:24px}
+.hero-photo.swap{position:relative}
+.hero-photo.swap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.hero-photo.swap>img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero-photo.swap>img{transition:none}}
+
 /* ── Leistungen ── */
 .section{padding-top:var(--section-padding);padding-bottom:var(--section-padding)}
 .h2{font-size:calc(clamp(2.2rem,4.4vw,3.6rem)*var(--heading-scale))}
@@ -154,16 +164,18 @@ footer :focus-visible{outline-color:#fff}
     <div class="hero-text">
       <h1 data-edit-id="hero-title">Alles aus einer Hand!</h1>
       <p data-edit-id="hero-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
-      <a class="pill" href="tel:+494351470590" data-edit-id="hero-cta">04351 470 590</a>
-      <ul class="hero-list" data-edit-id="hero-list">
-        <li><a href="#werbetechnik"><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</a></li>
-        <li><a href="#textilveredelung"><b>Textil</b>Applikationen, Transfers, Stickereien</a></li>
-        <li><a href="#drucksachen"><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</a></li>
-      </ul>
-    </div>
-    <div class="peel hero-photo">
-      <img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%" data-edit-id="hero-image">
+      <div class="pickrow" data-edit-id="hero-list" role="group" aria-label="Foto zur Leistung wählen">
+          <button type="button" aria-pressed="true"><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster</button>
+          <button type="button" aria-pressed="false"><b>Textil</b>Transfers und Stickereien</button>
+          <button type="button" aria-pressed="false"><b>Drucksachen</b>Visitenkarten und mehr</button>
+        </div>
+      <a class="pill solid" href="tel:+494351470590" data-edit-id="hero-cta">04351 470 590</a>
       
+    </div>
+    <div class="peel hero-photo swap" data-edit-id="hero-image">
+      <img class="on" src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%">
+        <img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange">
+        <img src="img/visitenkarten.webp" width="1200" height="917" alt="Visitenkarten auf Marmor">
     </div>
   </div>
 </header>
@@ -262,6 +274,11 @@ footer :focus-visible{outline-color:#fff}
 
 <script>
 (function(){
+  var buttons=document.querySelectorAll('.pickrow button'),pics=document.querySelectorAll('.hero-photo img');
+  [].forEach.call(buttons,function(btn,i){btn.addEventListener('click',function(){
+    [].forEach.call(buttons,function(x,k){x.setAttribute('aria-pressed',String(k===i))});
+    [].forEach.call(pics,function(p,k){p.classList.toggle('on',k===i)});
+  })});
   var menu=document.getElementById('menu');
   menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.open=false});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')menu.open=false});

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Entwurf der neuen Website von Ostseedesign, Werbung und Textilien in Eckernförde.">
-<title>Ostseedesign Varianten C</title>
+<title>Ostseedesign Varianten C2</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: fünf Iterationen von Variante C (Menü oben, Überschrift, Text, Telefon, Leistungsliste, großes Foto). Ohne Folieneffekt. */
@@ -140,52 +140,52 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 
+<style>
+/* Mischung 2 + 4: dunkle Spalte, Liste schaltet das Foto */
+.c4 .pickrow{border-top-color:#5fb4c4}
+.c4 .pickrow button{color:#fff;border-bottom-color:#ffffff2e}
+.c4 .pickrow button b{color:#fff}
+.c4 .pickrow button:hover{background:#ffffff14}
+.c4 .pickrow button[aria-pressed="true"]{background:var(--color-primary)}
+/* 3A: Überschrift in einer Zeile über die ganze Breite, darunter eine ruhige Zeile mit Text und Telefon */
+.a-title{padding:36px var(--pad) 22px}
+.a-title h2{font-size:calc(clamp(2.6rem,9.2cqi,8rem)*var(--heading-scale));letter-spacing:-.02em;line-height:1}
+.a-row{margin:0 var(--pad);border-top:1px solid var(--color-primary);padding:20px 0 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 48px}
+.a-row .lead{max-width:56ch}
+.c3 .a-photo{aspect-ratio:4/3}
+@container (min-width:900px){.c3 .a-photo{aspect-ratio:21/9}}
+/* 3B: großes Foto zuerst, Überschrift in einer weißen Fläche, die unten links hineinragt */
+.b-photo{margin:0 var(--pad);aspect-ratio:4/3}
+.b-box{position:relative;z-index:1;background:var(--color-bg);margin:0 var(--pad);padding:24px 0 8px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+@container (min-width:900px){
+  .c3 .b-photo{aspect-ratio:2/1}
+  .b-box{margin-top:-190px;margin-left:calc(var(--pad) - 2px);width:max-content;max-width:min(60%,720px);padding:36px 56px 8px 2px}
+}
+</style>
+
 <div class="intro">
-  <h1 data-edit-id="intro-title">Variante C: fünf Iterationen</h1>
-  <a href="website.html">Gesamte Seite ansehen</a>
+  <h1 data-edit-id="intro-title">Neue Runde: Mischung und zwei Aufteilungen</h1>
+  <span><a href="website.html">Gesamte Seite (mit Variante 2)</a> &nbsp; <a href="runde1.html">Vorige Runde</a></span>
 </div>
 <nav class="pick" aria-label="Varianten">
-  <ul>
-    <li><a href="#c-1">1 Bis zum Rand</a></li>
-    <li><a href="#c-2">2 Liste schaltet</a></li>
-    <li><a href="#c-3">3 Breites Foto</a></li>
-    <li><a href="#c-4">4 Dunkle Spalte</a></li>
-    <li><a href="#c-5">5 Zwei Fotos</a></li>
-  </ul>
+  <ul><li><a href="#dunkel">Dunkle Spalte schaltet</a></li><li><a href="#zeile">3A Eine Zeile</a></li><li><a href="#im-foto">3B Im Foto</a></li></ul>
 </nav>
 
-<section class="variant" id="c-1">
-  <p class="label"><b>1 · Bis zum Rand</b><span>Wie C, aber das Foto läuft ohne Abstand bis an den rechten Rand.</span></p>
-  <div class="frame"><div class="v" data-edit-id="v1">
-    <div class="head"><a class="mark" href="#c-1"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
-      <ul class="links"><li><a href="#c-1">Werbetechnik</a></li><li><a href="#c-1">Textilveredelung</a></li><li><a href="#c-1">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
-    <div class="c1">
+<section class="variant" id="dunkel">
+  <p class="label"><b>Mischung 2 + 4 · Dunkle Spalte schaltet</b><span>Dunkelblaue Textseite, die Liste wechselt das Foto. Bitte antippen.</span></p>
+  <div class="frame"><div class="v " data-edit-id="dunkel">
+    <div class="head"><a class="mark" href="#dunkel"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#dunkel">Werbetechnik</a></li><li><a href="#dunkel">Textilveredelung</a></li><li><a href="#dunkel">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="c4 swapset">
       <div class="text">
-        <h2 class="big" data-edit-id="v1-title">Alles aus einer Hand!</h2>
-        <p class="lead" data-edit-id="v1-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
-        <a class="pill" href="tel:+494351470590">04351 470 590</a>
-        <ul class="list" data-edit-id="v1-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
-      </div>
-      <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%" data-edit-id="v1-image"></div>
-    </div>
-  </div></div>
-</section>
-
-<section class="variant" id="c-2">
-  <p class="label"><b>2 · Liste schaltet</b><span>Die Leistungsliste wechselt das Foto. Bitte antippen.</span></p>
-  <div class="frame"><div class="v" data-edit-id="v2">
-    <div class="head"><a class="mark" href="#c-2"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
-      <ul class="links"><li><a href="#c-2">Werbetechnik</a></li><li><a href="#c-2">Textilveredelung</a></li><li><a href="#c-2">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
-    <div class="c2">
-      <div class="text">
-        <h2 class="big" data-edit-id="v2-title">Alles aus einer Hand!</h2>
-        <p class="lead" data-edit-id="v2-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
+        <h2 class="big">Alles aus einer Hand!</h2>
+        <p class="lead">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
         <div class="pickrow" role="group" aria-label="Foto zur Leistung wählen">
           <button type="button" aria-pressed="true"><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster</button>
           <button type="button" aria-pressed="false"><b>Textil</b>Transfers und Stickereien</button>
           <button type="button" aria-pressed="false"><b>Drucksachen</b>Visitenkarten und mehr</button>
         </div>
-        <a class="pill solid" href="tel:+494351470590">04351 470 590</a>
+        <a class="pill" href="tel:+494351470590">04351 470 590</a>
       </div>
       <div class="fill swap">
         <img class="on" src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 50%">
@@ -196,57 +196,26 @@ button{font:inherit;color:inherit}
   </div></div>
 </section>
 
-<section class="variant" id="c-3">
-  <p class="label"><b>3 · Breites Foto</b><span>Überschrift und Text nebeneinander, darunter das Foto in voller Breite und die Leistungen in drei Spalten.</span></p>
-  <div class="frame"><div class="v c3" data-edit-id="v3">
-    <div class="head"><a class="mark" href="#c-3"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
-      <ul class="links"><li><a href="#c-3">Werbetechnik</a></li><li><a href="#c-3">Textilveredelung</a></li><li><a href="#c-3">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
-    <div class="c3-top">
-      <h2 class="big" data-edit-id="v3-title">Alles aus einer Hand!</h2>
-      <div class="text">
-        <p class="lead" data-edit-id="v3-text">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p>
-        <a class="pill" href="tel:+494351470590">04351 470 590</a>
-      </div>
-    </div>
-    <div class="fill"><img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange" style="object-position:50% 45%" data-edit-id="v3-image"></div>
-    <ul class="c3-cols" data-edit-id="v3-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays und mehr.</li><li><b>Textilveredelung</b>Applikationen, Transfertechniken und Stickereien.</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel und vieles mehr.</li></ul>
+<section class="variant" id="zeile">
+  <p class="label"><b>3A · Eine Zeile</b><span>Die Überschrift steht groß in einer Zeile, Text und Telefon sauber darunter, dann das Foto.</span></p>
+  <div class="frame"><div class="v c3" data-edit-id="zeile">
+    <div class="head"><a class="mark" href="#zeile"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#zeile">Werbetechnik</a></li><li><a href="#zeile">Textilveredelung</a></li><li><a href="#zeile">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="a-title"><h2>Alles aus einer Hand!</h2></div>
+    <div class="a-row"><p class="lead">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p><a class="pill solid" href="tel:+494351470590">04351 470 590</a></div>
+    <div class="fill a-photo"><img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange" style="object-position:50% 45%"></div>
+    <ul class="c3-cols"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays und mehr.</li><li><b>Textilveredelung</b>Applikationen, Transfertechniken und Stickereien.</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel und vieles mehr.</li></ul>
   </div></div>
 </section>
 
-<section class="variant" id="c-4">
-  <p class="label"><b>4 · Dunkle Spalte</b><span>Die Textseite in Dunkelblau, das Foto daneben.</span></p>
-  <div class="frame"><div class="v" data-edit-id="v4">
-    <div class="head"><a class="mark" href="#c-4"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
-      <ul class="links"><li><a href="#c-4">Werbetechnik</a></li><li><a href="#c-4">Textilveredelung</a></li><li><a href="#c-4">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
-    <div class="c4">
-      <div class="text">
-        <h2 class="big" data-edit-id="v4-title">Zeigen Sie, was Sie können!</h2>
-        <p class="lead" data-edit-id="v4-text">Seit über 30 Jahren stehen wir für Werbetechnik und Textilveredelung in Eckernförde.</p>
-        <a class="pill" href="tel:+494351470590">04351 470 590</a>
-        <ul class="list" data-edit-id="v4-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
-      </div>
-      <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:60% 50%" data-edit-id="v4-image"></div>
-    </div>
-  </div></div>
-</section>
-
-<section class="variant" id="c-5">
-  <p class="label"><b>5 · Zwei Fotos</b><span>Heller Grund, zwei Arbeitsfotos versetzt nebeneinander.</span></p>
-  <div class="frame"><div class="v" data-edit-id="v5">
-    <div class="head"><a class="mark" href="#c-5"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
-      <ul class="links"><li><a href="#c-5">Werbetechnik</a></li><li><a href="#c-5">Textilveredelung</a></li><li><a href="#c-5">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
-    <div class="c5">
-      <div class="text">
-        <h2 class="big" data-edit-id="v5-title">Ihr Werbepartner in Eckernförde</h2>
-        <p class="lead" data-edit-id="v5-text">Alles aus einer Hand: von der Fahrzeugbeschriftung bis zur Berufsbekleidung.</p>
-        <a class="pill solid" href="tel:+494351470590">04351 470 590</a>
-        <ul class="list" data-edit-id="v5-list"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays</li><li><b>Textil</b>Applikationen, Transfers, Stickereien</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel</li></ul>
-      </div>
-      <div class="duo">
-        <div class="fill"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:50% 50%" data-edit-id="v5-image-1"></div>
-        <div class="fill"><img src="img/shirts.webp" width="1600" height="1067" alt="Bunte Shirts auf einer Kleiderstange" data-edit-id="v5-image-2"></div>
-      </div>
-    </div>
+<section class="variant" id="im-foto">
+  <p class="label"><b>3B · Im Foto</b><span>Das Foto kommt zuerst, die Überschrift ragt unten links in einer weißen Fläche hinein.</span></p>
+  <div class="frame"><div class="v c3" data-edit-id="im-foto">
+    <div class="head"><a class="mark" href="#im-foto"><b>ostsee<i>design</i></b><small>Werbung &amp; Textilien</small></a>
+      <ul class="links"><li><a href="#im-foto">Werbetechnik</a></li><li><a href="#im-foto">Textilveredelung</a></li><li><a href="#im-foto">Drucksachen</a></li><li><a href="https://ostseetextilien.de/">Textilshop</a></li></ul></div>
+    <div class="fill b-photo"><img src="img/folie-blau.webp" width="1600" height="1067" alt="Blaue Folie wird auf ein Fahrzeug aufgebracht" style="object-position:55% 45%"></div>
+    <div class="b-box"><h2 class="big">Alles aus einer Hand!</h2><p class="lead">Gemeinsam formen wir ein Paket. Ob Fahrzeugbeschriftung oder das komplette Paket mit Drucksachen und Berufsbekleidung.</p><a class="pill solid" href="tel:+494351470590">04351 470 590</a></div>
+    <ul class="c3-cols"><li><b>Werbetechnik</b>Fahrzeuge, Schilder, Fenster, Displays und mehr.</li><li><b>Textilveredelung</b>Applikationen, Transfertechniken und Stickereien.</li><li><b>Drucksachen</b>Briefpapier, Visitenkarten, Stempel und vieles mehr.</li></ul>
   </div></div>
 </section>
 
@@ -258,11 +227,13 @@ button{font:inherit;color:inherit}
 
 <script>
 (function(){
-  var buttons=[].slice.call(document.querySelectorAll('.pickrow button')),pics=[].slice.call(document.querySelectorAll('.swap img'));
-  buttons.forEach(function(b,i){b.addEventListener('click',function(){
-    buttons.forEach(function(x,k){x.setAttribute('aria-pressed',String(k===i))});
-    pics.forEach(function(p,k){p.classList.toggle('on',k===i)});
-  })});
+  [].forEach.call(document.querySelectorAll('.swapset'),function(set){
+    var buttons=set.querySelectorAll('.pickrow button'),pics=set.querySelectorAll('.swap img');
+    [].forEach.call(buttons,function(btn,i){btn.addEventListener('click',function(){
+      [].forEach.call(buttons,function(x,k){x.setAttribute('aria-pressed',String(k===i))});
+      [].forEach.call(pics,function(p,k){p.classList.toggle('on',k===i)});
+    })});
+  });
 })();
 </script>
 

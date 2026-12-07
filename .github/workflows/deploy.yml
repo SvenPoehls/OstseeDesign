@@ -52,6 +52,13 @@ jobs:
       - name: Jekyll deaktivieren (sonst wird der _next-Ordner ignoriert)
         run: touch out/.nojekyll
 
+      # Der aktuelle Entwurf (Ordner "entwurf", reines HTML) legt sich über den
+      # Next-Export: Startseite = fünf Varianten, website.html = ganze Seite.
+      # Impressum und Datenschutz kommen weiter aus dem Next-Projekt. Zum
+      # Zurückkehren auf die alte Seite diesen Schritt entfernen.
+      - name: Entwurf darüberlegen
+        run: cp -r entwurf/. out/
+
       - name: Ergebnis als Pages-Artefakt hochladen
         uses: actions/upload-pages-artifact@v3
         with:

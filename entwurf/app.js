@@ -76,6 +76,39 @@
     [].forEach.call(status, function (el) { el.textContent = text; el.classList.toggle('open', open); });
   }
 
+  /* Werbetechnik: eingegebenen Namen in die Vorschauen setzen, lange Namen stauchen */
+  var field = document.querySelector('.try-field input');
+  if (field) {
+    var names = document.querySelectorAll('.try-grid .nm');
+    var write = function () {
+      var value = field.value.trim() || field.placeholder;
+      [].forEach.call(names, function (t) {
+        t.removeAttribute('textLength');
+        t.textContent = value;
+        var max = +t.getAttribute('data-max');
+        if (t.getComputedTextLength() > max) { t.setAttribute('textLength', max); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+      });
+    };
+    field.addEventListener('input', write);
+    if (document.fonts) document.fonts.ready.then(write);
+    write();
+  }
+
+  /* Werbetechnik: immer genau ein Farbstreifen offen */
+  var stripes = document.querySelector('.stripes');
+  if (stripes) {
+    stripes.classList.add('ready');
+    stripes.addEventListener('click', function (e) {
+      var hit = e.target.closest('button');
+      if (!hit) return;
+      [].forEach.call(stripes.children, function (li) {
+        var on = li.contains(hit);
+        li.classList.toggle('on', on);
+        li.querySelector('button').setAttribute('aria-expanded', String(on));
+      });
+    });
+  }
+
   /* Übersicht: Vorschauen wie Bilder verkleinern */
   var frames = document.querySelectorAll('.shot iframe');
   function fit(f) {
